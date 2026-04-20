@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intel Fusion Dashboard</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <h1 class="topbar__title">Intel Fusion Dashboard</h1>
+
+    <div class="badges">
+      <span class="badge badge--osint">OSINT</span>
+      <span class="badge badge--humint">HUMINT</span>
+      <span class="badge badge--imint">IMINT</span>
+    </div>
+
+    <!-- File upload button -->
+    <label class="btn" id="uploadLabel" title="Upload CSV, JSON, or Image">
+      &#8593; Upload File
+      <input type="file" id="fileInput" accept=".csv,.json,.jpg,.jpeg,.png" multiple hidden />
+    </label>
+
+    <button class="btn btn--danger" onclick="clearAll()">Clear All</button>
+
+    <button class="btn" onclick="loadSampleData()">Load Sample Data</button>
+  </header>
+
+  <main class="main">
+    <div id="map"></div>
+    <aside class="sidebar">
+
+      <div class="sidebar__header">
+        <span>Intelligence Nodes</span>
+        <span class="sidebar__count" id="nodeCount">0 nodes</span>
+      </div>
+
+      <div class="sidebar__list" id="nodesList">
+        <p class="empty-msg">No nodes yet.<br/>Upload a file or click the map.</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__num" id="statOsint">0</span>
+          <span class="stat__lbl">OSINT</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num" id="statHumint">0</span>
+          <span class="stat__lbl">HUMINT</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num" id="statImint">0</span>
+          <span class="stat__lbl">IMINT</span>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Our application logic -->
+  <script src="app.js"></script>
+
+</body>
+</html>
